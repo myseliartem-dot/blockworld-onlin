@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11192b"><link rel="manifest" href="/manifest.webmanifest"><title>BlockWorld Studio</title>
+<style>
+:root{--bg:#070b14;--panel:#101827;--panel2:#151f31;--line:#263652;--text:#f4f7ff;--muted:#91a0bb;--accent:#5b8cff;--good:#35d39a;--danger:#ff5f72}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{border:0;color:white;background:#1d2a43;border:1px solid #314260;border-radius:10px;padding:10px 13px;cursor:pointer;transition:.15s}button:hover{background:#263958;transform:translateY(-1px)}button.primary{background:linear-gradient(135deg,#4d7fff,#7557e8);border:0}button.good{background:#168a68}button.danger{background:#8f2940}button.icon{padding:9px 11px}
+input,textarea,select{width:100%;background:#0b1220;color:white;border:1px solid #30405d;border-radius:9px;padding:9px;outline:none}input:focus,textarea:focus,select:focus{border-color:#6b8cff}
+#app{height:100%;display:flex;flex-direction:column}.top{height:58px;background:#0d1422;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 12px;z-index:10}.brand{font-weight:900;font-size:18px}.topRight,.row{display:flex;gap:7px;align-items:center}.pill{background:#17243a;border:1px solid #2b3b59;border-radius:999px;padding:7px 10px;color:#cdd8ed}
+#home{height:calc(100% - 58px);overflow:auto;padding:18px}.hero{max-width:1150px;margin:auto;padding:24px;border:1px solid var(--line);border-radius:20px;background:radial-gradient(circle at 80% 10%,#304b9b55,transparent 35%),linear-gradient(135deg,#111d33,#0b1220)}.hero h1{font-size:34px;margin:0 0 8px}.muted{color:var(--muted)}.section{max-width:1150px;margin:20px auto}.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 8px 30px #0003}.thumb{height:120px;border-radius:12px;background:linear-gradient(135deg,#32a9ff,#7a4de7);display:grid;place-items:center;font-size:38px;margin-bottom:12px}
+.modal{position:fixed;inset:0;background:#000b;display:grid;place-items:center;z-index:30}.box{width:min(470px,94vw);max-height:90vh;overflow:auto;background:#111b2d;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 25px 70px #0008}.hide{display:none!important}
+#editor{position:fixed;inset:58px 0 0;display:grid;grid-template-columns:210px 1fr 280px;background:#080d17}.left,.right{background:#0d1524;border-right:1px solid var(--line);overflow:auto;padding:10px}.right{border-right:0;border-left:1px solid var(--line)}.left button,.right button{width:100%;margin-bottom:7px;text-align:left}.group{padding:8px 0;border-bottom:1px solid #22304a;margin-bottom:8px}.group h4{margin:2px 0 8px;color:#cbd6e9}.stageWrap{position:relative;overflow:hidden;background:#0a0f19}.toolbar{height:52px;background:#0d1524;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:7px;position:absolute;top:0;left:0;right:0;z-index:5}.stage{position:absolute;inset:52px 0 0;overflow:auto;background-color:#d9efff;background-image:linear-gradient(#0001 1px,transparent 1px),linear-gradient(90deg,#0001 1px,transparent 1px);background-size:32px 32px}.canvas{position:absolute;left:0;top:0;width:1400px;height:800px;background:linear-gradient(#84d6ff 0 60%,#6fbd62 60%);transform-origin:0 0}.obj{position:absolute;border:2px solid #0004;box-shadow:0 4px 12px #0003;user-select:none}.obj.selected{outline:3px solid #fff;box-shadow:0 0 0 5px #5b8cff66}.obj.panel{color:#fff;padding:10px;border-radius:8px}.obj.text{background:transparent!important;border:0;color:#111;font-weight:800;padding:5px}.resize{position:absolute;right:-7px;bottom:-7px;width:14px;height:14px;background:white;border-radius:3px;display:none}.selected .resize{display:block}.status{position:absolute;bottom:8px;left:8px;background:#07101ddd;border:1px solid #2a3954;border-radius:9px;padding:7px 10px;font-size:12px;z-index:4}.propsGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.propsGrid label{font-size:11px;color:var(--muted)}.propsGrid input{margin-top:3px}.mobileBar{display:none}
+#playOverlay{position:fixed;inset:0;background:#0008;z-index:25;display:grid;place-items:center}.playBox{width:min(900px,94vw);height:min(650px,90vh);position:relative;background:#83d8ff;border-radius:18px;overflow:hidden;border:2px solid white}.playWorld{position:absolute;inset:0;background:linear-gradient(#84d6ff 0 65%,#66b95d 65%)}.avatar{position:absolute;width:35px;height:52px;background:#ef9c75;border-radius:8px;box-shadow:0 4px 10px #0004}.playClose{position:absolute;right:10px;top:10px;z-index:3}.dpad{position:absolute;left:18px;bottom:18px;width:150px;height:150px;z-index:4}.dpad button{position:absolute;width:48px;height:48px;background:#07101dcc}.up{left:51px;top:0}.down{left:51px;bottom:0}.leftb{left:0;top:51px}.rightb{right:0;top:51px}.action{position:absolute;right:25px;bottom:30px;z-index:4;border-radius:50%;width:70px;height:70px}
+@media(max-width:800px){.top{height:54px}.brand{font-size:15px}.top .desktop{display:none}#home{height:calc(100% - 54px);padding:10px}.hero h1{font-size:25px}.games{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:10px}.thumb{height:85px}.left{width:150px}.right{display:none}#editor{grid-template-columns:150px 1fr}.toolbar{overflow:auto}.toolbar button{white-space:nowrap;padding:8px}.mobileBar{display:flex;position:absolute;bottom:8px;right:8px;z-index:6;gap:6px}}
+
+/* Mobile-first controls */
+html,body{width:100%;height:100%;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+body{padding-bottom:env(safe-area-inset-bottom)}
+button,input,select,textarea{font-size:16px}
+.mobile-controls{position:fixed;inset:auto 0 max(12px,env(safe-area-inset-bottom)) 0;display:none;pointer-events:none;z-index:100}
+.mobile-controls .pad{display:grid;grid-template-columns:58px 58px 58px;grid-template-rows:58px 58px;gap:7px;margin-left:12px}
+.mobile-controls .actions{position:absolute;right:12px;bottom:0;display:flex;gap:9px;align-items:end}
+.mobile-controls button{width:58px;height:58px;border-radius:50%;border:1px solid #ffffff33;background:#17233ddd;color:#fff;box-shadow:0 6px 20px #0008;pointer-events:auto;touch-action:none}
+.mobile-controls button.big{width:70px;height:70px}
+.install-app{display:none}
+@media(max-width:900px){
+  .mobile-controls{display:block}
+  .install-app{display:inline-flex}
+  .editor{inset:62px 0 0;grid-template-columns:145px 1fr}
+  .scene{min-height:calc(100vh - 62px)}
+}
+@media(max-width:560px){
+  .bar{height:56px;padding:8px 10px}
+  .bar b{font-size:15px}
+  .editor{inset:56px 0 0;grid-template-columns:112px 1fr}
+  .side{padding:7px}
+  .side button{width:100%;padding:9px 5px;margin:2px 0;font-size:13px}
+  .toolbar{top:56px;left:112px;right:0;height:48px;overflow-x:auto;white-space:nowrap}
+  .grid{grid-template-columns:1fr}
+  .card{padding:12px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="top"><div class="brand">🧊 BlockWorld <span class="muted">Studio</span></div><div id="account" class="topRight"></div></header>
+
+<main id="home">
+<section class="hero"><div class="row" style="justify-content:space-between"><div><h1>Создавай. Публикуй. Играй.</h1><p class="muted">Редактор миров, интерфейса и управления — прямо в браузере.</p></div><div class="row"><button id="controlsBtn">🎮 Управление</button><button id="newgame" class="primary">＋ Создать игру</button></div></div></section>
+<section class="section"><div class="row" style="justify-content:space-between"><h2>🔥 Игры сообщества</h2><button onclick="loadGames()">↻ Обновить</button></div><div id="games" class="games"></div></section>
+</main>
+
+<div id="auth" class="modal hide"><div class="box"><h2>👤 Аккаунт</h2><input id="user" placeholder="Имя игрока"><input id="pass" type="password" placeholder="Пароль"><div class="row"><button id="login" class="primary">Войти</button><button id="reg">Регистрация</button><button onclick="hide('auth')">Закрыть</button></div><p id="msg" class="muted"></p></div></div>
+
+<div id="controlsModal" class="modal hide"><div class="box"><h2>🎮 Редактор управления</h2><p class="muted">Настрой кнопки для тестовой игры. Сохраняется на этом устройстве.</p><div id="controlFields"></div><div class="row"><button class="primary" onclick="saveControls()">Сохранить</button><button onclick="resetControls()">Сбросить</button><button onclick="hide('controlsModal')">Закрыть</button></div></div></div>
+
+<section id="editor" class="hide">
+<aside class="left">
+<div class="group"><h4>🛠 Объекты</h4><button onclick="setTool('select')">🖱 Выбор</button><button onclick="setTool('block')">🧱 Блок</button><button onclick="setTool('platform')">▰ Платформа</button><button onclick="setTool('spawn')">🏁 Spawn</button><button onclick="setTool('panel')">▣ UI-панель</button><button onclick="setTool('text')">🔤 Текст</button></div>
+<div class="group"><h4>✏️ Действия</h4><button onclick="duplicate()">📋 Дублировать</button><button onclick="deleteSelected()" class="danger">🗑 Удалить</button><button onclick="undo()">↶ Отменить</button><button onclick="redo()">↷ Вернуть</button></div>
+<div class="group"><h4>🌐 Игра</h4><button onclick="saveDraft()">💾 Сохранить черновик</button><button onclick="publish()" class="primary">🚀 Опубликовать</button><button onclick="playTest()" class="good">▶ Тестировать</button><button onclick="closeEditor()">← Назад</button></div>
+</aside>
+<div class="stageWrap">
+<div class="toolbar"><button onclick="zoom(-.1)">−</button><span id="zoomLabel">100%</span><button onclick="zoom(.1)">＋</button><button onclick="toggleGrid()">▦ Сетка</button><button onclick="centerStage()">◎ Центр</button><button onclick="fitStage()">⛶ Вписать</button><span class="muted">Инструмент: <b id="toolLabel">Выбор</b></span></div>
+<div id="stage" class="stage"><div id="canvas" class="canvas"></div></div>
+<div class="status" id="status">Готово</div>
+<div class="mobileBar"><button onclick="show('controlsModal')">🎮</button><button onclick="playTest()">▶</button></div>
+</div>
+<aside class="right"><div class="group"><h4>⚙ Свойства</h4><div id="props" class="muted">Выбери объект.</div></div><div class="group"><h4>🧩 Быстрые панели</h4><button onclick="addQuick('health')">❤️ Полоска здоровья</button><button onclick="addQuick('coins')">🪙 Монеты</button><button onclick="addQuick('timer')">⏱ Таймер</button><button onclick="addQuick('button')">🔘 Кнопка</button></div><div class="group"><h4>👥 Онлайн</h4><p class="muted">Комната: <b>world</b></p><p id="online" class="muted">Подключение...</p></div></aside>
+</section>
+
+<div id="playOverlay" class="hide"><div class="playBox"><button class="playClose" onclick="stopPlay()">✕</button><div id="playWorld" class="playWorld"></div><div class="dpad"><button class="up" data-dir="up">▲</button><button class="down" data-dir="down">▼</button><button class="leftb" data-dir="left">◀</button><button class="rightb" data-dir="right">▶</button></div><button class="action" data-dir="jump">⬆</button></div></div>
+
+
+<div id="mobileControls" class="mobile-controls" aria-label="Мобильное управление">
+  <div class="pad">
+    <span></span><button data-key="ArrowUp">▲</button><span></span>
+    <button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button>
+  </div>
+  <div class="actions">
+    <button class="big" data-key="Space">⤴</button>
+    <button class="big" data-key="KeyE">E</button>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id), hide=id=>$(id).classList.add('hide'), show=id=>$(id).classList.remove('hide');
+let token=localStorage.bw_token||'',username=localStorage.bw_user||'',tool='select',objects=[],selected=null,zoomLevel=1,grid=true,socket=null,history=[],future=[],controls=JSON.parse(localStorage.bw_controls||'null')||{up:'W',down:'S',left:'A',right:'D',jump:'Space',interact:'E'};
+const names={select:'Выбор',block:'Блок',platform:'Платформа',spawn:'Spawn',panel:'UI-панель',text:'Текст'};
+function esc(x){return String(x??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])}
+async function api(url,opt={}){try{let r=await fetch(url,{headers:{'Content-Type':'application/json',...(opt.headers||{})},...opt});return await r.json()}catch(e){return {error:'Нет соединения с сервером'}}}
+function status(t){$('status').textContent=t}
+function showAccount(){if(username)$('account').innerHTML='<span class="pill">👤 '+esc(username)+'</span><button onclick="logout()">Выйти</button>'}
+function logout(){token='';username='';localStorage.removeItem('bw_token');localStorage.removeItem('bw_user');showAccount();$('auth').classList.remove('hide')}
+async function init(){if(token){let p=await api('/api/profile',{method:'POST',body:JSON.stringify({token})});if(p.error){logout()}else{username=p.username;showAccount()}}else $('auth').classList.remove('hide');loadGames();renderControlFields()}
+async function loadGames(){let a=await api('/api/games');if(!Array.isArray(a)){return $('games').innerHTML='<div class="card">Не удалось загрузить каталог.</div>'}$('games').innerHTML=a.length?a.map(g=>`<article class="card"><div class="thumb">🎮</div><h3>${esc(g.title)}</h3><span class="pill">${esc(g.genre)}</span><p class="muted">${esc(g.description)}</p><small>👤 ${esc(g.owner)} · ▶ ${g.plays}</small><br><button class="primary" style="margin-top:10px" onclick="play('${g.id}')">▶ Играть</button></article>`).join(''):'<div class="card">Пока нет опубликованных игр. Создай первую!</div>'}
+$('login').onclick=async()=>{let r=await api('/api/login',{method:'POST',body:JSON.stringify({username:$('user').value,password:$('pass').value})});if(r.error)return $('msg').textContent=r.error;token=r.token;username=r.username;localStorage.bw_token=token;localStorage.bw_user=username;hide('auth');showAccount()}
+$('reg').onclick=async()=>{let r=await api('/api/register',{method:'POST',body:JSON.stringify({username:$('user').value,password:$('pass').value})});if(r.error)return $('msg').textContent=r.error;token=r.token;username=r.username;localStorage.bw_token=token;localStorage.bw_user=username;hide('auth');showAccount()}
+$('newgame').onclick=()=>{if(!token)return show('auth');objects=[{type:'platform',x:100,y:600,w:900,h:55,color:'#3b4b66',name:'Ground'}];history=[];future=[];selected=null;hide('home');show('editor');render();connect();status('Новая игра создана')}
+function setTool(t){tool=t;$('toolLabel').textContent=names[t];}
+function snapshot(){history.push(JSON.stringify(objects));if(history.length>40)history.shift();future=[]}
+function undo(){if(!history.length)return;future.push(JSON.stringify(objects));objects=JSON.parse(history.pop());selected=null;render();props()}
+function redo(){if(!future.length)return;history.push(JSON.stringify(objects));objects=JSON.parse(future.pop());render()}
+function addObject(o){snapshot();objects.push(o);selected=objects.length-1;render();props()}
+$('canvas').addEventListener('click',e=>{if(tool==='select')return;let r=$('canvas').getBoundingClientRect(),x=(e.clientX-r.left)/zoomLevel,y=(e.clientY-r.top)/zoomLevel;let o={type:tool,x:x-30,y:y-30,w:60,h:60,color:'#4c9cff',name:tool};if(tool==='platform'){o.w=180;o.h=30;o.color='#3b4b66'}if(tool==='spawn')o.color='#35d39a';if(tool==='panel'){o.w=220;o.h=70;o.color='#182640';o.text='Новая панель'}if(tool==='text'){o.w=220;o.h=45;o.color='transparent';o.text='Текст игрока'}addObject(o)})
+function render(){let c=$('canvas');c.innerHTML='';c.style.transform=`scale(${zoomLevel})`;objects.forEach((o,i)=>{let d=document.createElement('div');d.className='obj '+(i===selected?'selected ':'')+(o.type==='panel'?'panel ':'')+(o.type==='text'?'text':'');d.style.cssText=`left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px;background:${o.color};`;d.textContent=o.text||'';d.onclick=e=>{e.stopPropagation();if(tool==='select'){selected=i;render();props()}};c.appendChild(d)})}
+function props(){let o=objects[selected];if(!o)return $('props').innerHTML='<span class="muted">Выбери объект.</span>';let color=(o.color&&o.color[0]==='#')?o.color:'#ffffff';$('props').innerHTML=`<label>Тип<input value="${esc(o.type)}" disabled></label><label>Имя<input id="pname" value="${esc(o.name||'')}"></label><div class="propsGrid"><label>X<input id="px" type="number" value="${o.x}"></label><label>Y<input id="py" type="number" value="${o.y}"></label><label>Ширина<input id="pw" type="number" value="${o.w}"></label><label>Высота<input id="ph" type="number" value="${o.h}"></label></div><label>Цвет<input id="pcolor" type="color" value="${color}"></label><label>Текст<input id="ptext" value="${esc(o.text||'')}"></label>`;['pname','px','py','pw','ph','pcolor','ptext'].forEach(id=>$(id).addEventListener('input',()=>{let before=JSON.stringify(o);o.name=$('pname').value;o.x=+$('px').value||0;o.y=+$('py').value||0;o.w=Math.max(10,+$('pw').value||10);o.h=Math.max(10,+$('ph').value||10);o.color=$('pcolor').value;o.text=$('ptext').value;if(before!==JSON.stringify(o))render()}))}
+function duplicate(){if(selected==null)return;addObject({...objects[selected],x:objects[selected].x+25,y:objects[selected].y+25,name:(objects[selected].name||'Object')+' copy'})}
+function deleteSelected(){if(selected==null)return;snapshot();objects.splice(selected,1);selected=null;render();props()}
+function toggleGrid(){grid=!grid;$('stage').style.backgroundImage=grid?'linear-gradient(#0001 1px,transparent 1px),linear-gradient(90deg,#0001 1px,transparent 1px)':'none'}
+function zoom(v){zoomLevel=Math.max(.5,Math.min(1.8,zoomLevel+v));$('zoomLabel').textContent=Math.round(zoomLevel*100)+'%';render()}
+function centerStage(){$('stage').scrollTo({left:350,top:180,behavior:'smooth'})}
+function fitStage(){zoomLevel=.7;$('zoomLabel').textContent='70%';render();centerStage()}
+function addQuick(kind){let map={health:['panel','❤️ 100 HP'],coins:['panel','🪙 0'],timer:['panel','⏱ 00:00'],button:['panel','НАЖМИ МЕНЯ']};let [type,text]=map[kind];addObject({type,x:30,y:30,w:180,h:48,color:'#182640',text,name:kind})}
+function saveDraft(){localStorage.bw_draft=JSON.stringify(objects);status('Черновик сохранён на устройстве')}
+function publish(){if(!token)return show('auth');let title=prompt('Название игры','Мой мир');if(!title)return;api('/api/publish',{method:'POST',body:JSON.stringify({token,title,description:'Моя игра в BlockWorld',genre:'Build',objects})}).then(r=>{if(r.error)return alert(r.error);alert('Игра опубликована! Ранг: '+r.rank);closeEditor()})}
+function closeEditor(){hide('editor');show('home');document.body.style.overflow='';selected=null;if(socket){try{socket.close()}catch(e){}socket=null}loadGames()}
+function connect(){try{socket=new WebSocket((location.protocol==='https:'?'wss':'ws')+'://'+location.host);socket.onopen=()=>{socket.send(JSON.stringify({type:'join',room:'world',name:username}));$('online').textContent='🟢 Подключено'};socket.onclose=()=>{$('online').textContent='⚪ Отключено'};socket.onerror=()=>{$('online').textContent='⚠ Нет соединения'}}catch(e){}}
+async function play(id){let g=await api('/api/play/'+id,{method:'POST'});if(g.error)return alert(g.error);startPlay(g)}
+function startPlay(g){hide('home');show('playOverlay');let w=$('playWorld');w.innerHTML='';(g.objects||[]).forEach(o=>{let d=document.createElement('div');d.style.cssText=`position:absolute;left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px;background:${o.color};color:#111;padding:7px`;d.textContent=o.text||'';w.appendChild(d)});let av=document.createElement('div');av.className='avatar';av.style.left='80px';av.style.top='450px';w.appendChild(av);let pos={x:80,y:450};function move(dir){let step=25;if(dir==='left')pos.x-=step;if(dir==='right')pos.x+=step;if(dir==='up')pos.y-=step;if(dir==='down')pos.y+=step;if(dir==='jump')pos.y-=70;pos.x=Math.max(0,Math.min(w.clientWidth-35,pos.x));pos.y=Math.max(0,Math.min(w.clientHeight-52,pos.y));av.style.left=pos.x+'px';av.style.top=pos.y+'px'}w.querySelectorAll('[data-dir]').forEach(()=>{});$('playOverlay').querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>move(b.dataset.dir));window._playMove=move}
+function stopPlay(){hide('playOverlay');show('home');loadGames()}
+function renderControlFields(){let c=[['up','Вверх'],['down','Вниз'],['left','Влево'],['right','Вправо'],['jump','Прыжок'],['interact','Действие']];$('controlFields').innerHTML=c.map(([k,n])=>`<label>${n}<input data-control="${k}" value="${esc(controls[k])}"></label>`).join('')}
+function saveControls(){$('controlFields').querySelectorAll('[data-control]').forEach(i=>controls[i.dataset.control]=i.value||'');localStorage.bw_controls=JSON.stringify(controls);hide('controlsModal');status('Управление сохранено')}
+function resetControls(){controls={up:'W',down:'S',left:'A',right:'D',jump:'Space',interact:'E'};localStorage.bw_controls=JSON.stringify(controls);renderControlFields()}
+$('controlsBtn').onclick=()=>{renderControlFields();show('controlsModal')}
+document.addEventListener('keydown',e=>{if($('playOverlay').classList.contains('hide'))return;let key=e.key.toUpperCase(),map={UP:'up',DOWN:'down',LEFT:'left',RIGHT:'right',' ':'jump'};for(let k in controls)if(controls[k].toUpperCase()===key||map[key]===k){e.preventDefault();if(window._playMove)window._playMove(k)}})
+
+// Phone controls: emulate keyboard events so existing game/editor controls also work.
+document.querySelectorAll('.mobile-controls [data-key]').forEach(btn=>{
+  const key=btn.dataset.key;
+  const down=e=>{
+    e.preventDefault();
+    window.dispatchEvent(new KeyboardEvent('keydown',{key,code:key,bubbles:true}));
+  };
+  const up=e=>{
+    e.preventDefault();
+    window.dispatchEvent(new KeyboardEvent('keyup',{key,code:key,bubbles:true}));
+  };
+  btn.addEventListener('pointerdown',down,{passive:false});
+  btn.addEventListener('pointerup',up,{passive:false});
+  btn.addEventListener('pointercancel',up,{passive:false});
+  btn.addEventListener('pointerleave',up,{passive:false});
+});
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+}
+let deferredInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();
+  deferredInstallPrompt=e;
+  const a=document.getElementById('account');
+  if(a && !document.getElementById('installBtn')){
+    const b=document.createElement('button');
+    b.id='installBtn'; b.className='install-app'; b.textContent='📱 Установить';
+    b.onclick=()=>{ if(deferredInstallPrompt){deferredInstallPrompt.prompt(); deferredInstallPrompt=null;} };
+    a.appendChild(b);
+  }
+});
+
+init();
+</script>
+</body></html>

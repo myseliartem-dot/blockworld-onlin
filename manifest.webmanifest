@@ -1,0 +1,22 @@
+{
+  "name": "BlockWorld Studio",
+  "short_name": "BlockWorld",
+  "description": "Мобильная платформа для создания и игры в пользовательские миры.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#090e19",
+  "theme_color": "#11192b",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
